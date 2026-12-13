@@ -13,6 +13,8 @@ export const profile = {
   headline: "I build and ship whole systems: Go services, React and Vue frontends, and the Kubernetes setup they run on.",
   summary:
     "I'm a Computer Science graduate from Utah Valley University. I like owning a product from database schema and SSO to CI/CD and deployment, and I write down how it fits together (each project below links to an architecture write-up).",
+  // Shown as a badge in the hero. Set to null to hide it.
+  status: "Open to Full-Stack or Backend roles",
   location: "Orem, Utah",
   email: "tylerchristensen100@gmail.com",
   github: GH,

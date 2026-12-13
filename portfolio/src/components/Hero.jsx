@@ -4,6 +4,12 @@ export default function Hero({ profile, stats }) {
   return (
     <section id="top" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1fr_auto] md:py-24">
       <div>
+        {profile.status && (
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            {profile.status}
+          </p>
+        )}
         <p className="mb-3 font-mono text-sm text-accent dark:text-accent-dark">{profile.title}</p>
         <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">{profile.name}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed">{profile.headline}</p>
