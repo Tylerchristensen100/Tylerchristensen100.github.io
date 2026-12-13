@@ -41,8 +41,8 @@ export default function Hero({ profile, stats }) {
       <img
         src={profile.photo}
         alt={`Portrait of ${profile.name}`}
-        width="260"
-        height="310"
+        width="240"
+        height="288"
         className="mx-auto h-72 w-60 rounded-2xl object-cover shadow-lg ring-1 ring-slate-200 md:h-80 md:w-64 dark:ring-slate-800"
       />
     </section>
