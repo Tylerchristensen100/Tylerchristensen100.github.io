@@ -3,6 +3,8 @@ name: Build and deploy portfolio
 on:
   push:
     branches: ["master"]
+  pull_request:
+    branches: ["master"]
   workflow_dispatch:
 
 permissions:
@@ -29,11 +31,15 @@ jobs:
       - run: npm run build
         working-directory: portfolio
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: portfolio/dist
 
+  # Pull requests only build (a failing build blocks the merge); deploys happen from master.
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
