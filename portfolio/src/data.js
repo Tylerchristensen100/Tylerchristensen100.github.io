@@ -32,6 +32,14 @@ export const stats = [
 
 export const featured = [
   {
+    title: "Somaliland Police Management System",
+    blurb:
+      "Case-management platform for the Somaliland Police Force, replacing a Microsoft Power Apps system. A Go API with Zitadel SSO and role-based access, a Flutter field app (Android, iOS, web, desktop) with offline caching, and a React admin dashboard. English and Somali UI, custody-limit reminders with push notifications, SQL reporting, and a Go ETL that migrated the legacy Dataverse data to MySQL.",
+    tags: ["Go", "Flutter", "React", "TypeScript", "MySQL", "Zitadel SSO", "Docker", "Coolify", "Linode"],
+    note: "Client project. The source is private.",
+    links: {},
+  },
+  {
     title: "Program Catalog",
     blurb:
       "University program and course catalog. A server-rendered public site (Go + templ) with a React admin dashboard, Zitadel SSO, role-based access and CSV bulk import.",
