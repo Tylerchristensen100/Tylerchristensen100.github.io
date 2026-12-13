@@ -1,44 +1,31 @@
-import "./App.css";
-import "./index.css";
-import { useState, useEffect } from "react";
-
-import About from "./components/About";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
+import About from "./components/About";
 import Contact from "./components/Contact";
-import Navbar from "./components/nav/Navbar";
-import SideBar from "./components/nav/SideBar";
+import { profile, stats, featured, more, skillGroups, experience, education } from "./data";
 
-function App() {
-  const [isDesktop, setDesktop] = useState(window.innerWidth > 1450);
-
-  const updateMedia = () => {
-    setDesktop(window.innerWidth > 1024);
-  };
-
-  useEffect(() => {
-    window.addEventListener("resize", updateMedia);
-    return () => window.removeEventListener("resize", updateMedia);
-  });
-
+export default function App() {
   return (
-    <main className="text-gray-400 bg-gray-900 body-font" id="outer-container">
-      {isDesktop ? (
-        <Navbar />
-      ) : (
-        <SideBar
-          pageWrapId={"page-wrap"}
-          outerContainerId={"outer-container"}
-        />
-      )}
-      <div id="page-wrap">
-        <About />
-        <Projects />
-        <Skills />
-        <Contact />
-      </div>
-    </main>
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900"
+      >
+        Skip to content
+      </a>
+      <Header name={profile.name} />
+      <main id="main">
+        <Hero profile={profile} stats={stats} />
+        <Projects featured={featured} more={more} />
+        <Skills groups={skillGroups} />
+        <About profile={profile} experience={experience} education={education} />
+        <Contact profile={profile} />
+      </main>
+      <footer className="border-t border-slate-200 py-8 text-center text-sm dark:border-slate-800">
+        © {new Date().getFullYear()} {profile.name}. Built with React, Vite and Tailwind CSS.
+      </footer>
+    </>
   );
 }
-
-export default App;
