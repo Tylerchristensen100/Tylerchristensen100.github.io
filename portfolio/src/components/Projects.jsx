@@ -52,6 +52,7 @@ export default function Projects({ featured, more }) {
               <p className="mt-2 flex-1 leading-relaxed">{p.blurb}</p>
               <Tags tags={p.tags} />
               <ProjectLinks links={p.links} />
+              {p.note && <p className="mt-4 text-sm italic">{p.note}</p>}
             </div>
           </article>
         ))}
