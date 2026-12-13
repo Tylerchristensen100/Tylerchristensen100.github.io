@@ -1,50 +1,73 @@
-import React from "react";
-import { projects } from "../data";
-import { CodeIcon } from "@heroicons/react/solid";
+import { FiExternalLink, FiGithub, FiLayers } from "react-icons/fi";
 
-function Projects() {
+function ProjectLinks({ links }) {
+  const cls = "inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent dark:hover:text-accent-dark";
   return (
-    <section
-      id="projects"
-      className="text-gray-400 bg-gray-900 body-font text-black dark:bg-dark dark:text-white"
-    >
-      <div className="container px-5 py-10 mx-auto text-center lg:px-40">
-        <div className="flex flex-col w-full mb-20">
-          <CodeIcon className="mx-auto inline-block w-10 mb-4" />
-          <h1 className="sm:text-4xl text-3xl font-medium title-font mb-4 text-white">
-            Apps I've Built
-          </h1>
-          <p className="lg:w-2/3 mx-auto leading-relaxed text-base"></p>
-        </div>
-        <div className="flex flex-wrap -m-4">
-          {projects.map((project) => (
-            <a
-              href={project.link}
-              key={project.image}
-              className="sm:w-1/2 w-100 p-4"
-            >
-              <div className="flex relative">
-                <img
-                  alt="gallery"
-                  className="absolute inset-0 w-full h-full object-cover object-center opacity-40"
-                  src={project.image}
-                />
-                <div className="px-8 py-10 relative z-10 w-full border-4 border-gray-800 bg-gray-900 opacity-0 hover:opacity-100">
-                  <h2 className="tracking-widest text-sm title-font font-medium text-green-400 mb-1">
-                    {project.subtitle}
-                  </h2>
-                  <h1 className="title-font text-lg font-medium text-white mb-3">
-                    {project.title}
-                  </h1>
-                  <p className="leading-relaxed">{project.description}</p>
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
+    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+      {links.live && (
+        <a className={cls} href={links.live} target="_blank" rel="noreferrer">
+          <FiExternalLink aria-hidden="true" /> Live
+        </a>
+      )}
+      {links.code && (
+        <a className={cls} href={links.code} target="_blank" rel="noreferrer">
+          <FiGithub aria-hidden="true" /> Code
+        </a>
+      )}
+      {links.architecture && (
+        <a className={cls} href={links.architecture} target="_blank" rel="noreferrer">
+          <FiLayers aria-hidden="true" /> Architecture
+        </a>
+      )}
+    </div>
+  );
+}
+
+function Tags({ tags }) {
+  return (
+    <ul className="mt-4 flex flex-wrap gap-2">
+      {tags.map((t) => (
+        <li key={t} className="rounded-full bg-slate-100 px-2.5 py-1 font-mono text-xs dark:bg-slate-800">
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function Projects({ featured, more }) {
+  return (
+    <section id="projects" className="mx-auto max-w-6xl px-5 py-16">
+      <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Projects</h2>
+      <p className="mt-2 max-w-2xl">Each one links to its code and an architecture write-up covering components, data flow and design decisions.</p>
+
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {featured.map((p) => (
+          <article key={p.title} className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+            {p.image && (
+              <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" className="h-44 w-full border-b border-slate-200 object-cover object-top dark:border-slate-800" />
+            )}
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="text-xl font-semibold text-slate-900 dark:text-white">{p.title}</h3>
+              <p className="mt-2 flex-1 leading-relaxed">{p.blurb}</p>
+              <Tags tags={p.tags} />
+              <ProjectLinks links={p.links} />
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <h3 className="mt-16 text-xl font-semibold text-slate-900 dark:text-white">More work</h3>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {more.map((p) => (
+          <article key={p.title} className="rounded-lg border border-slate-200 p-5 dark:border-slate-800">
+            <h4 className="font-semibold text-slate-900 dark:text-white">{p.title}</h4>
+            <p className="mt-1 text-sm leading-relaxed">{p.blurb}</p>
+            <Tags tags={p.tags} />
+            <ProjectLinks links={p.links} />
+          </article>
+        ))}
       </div>
     </section>
   );
 }
-
-export default Projects;

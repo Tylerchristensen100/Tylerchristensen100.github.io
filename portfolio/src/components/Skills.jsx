@@ -1,27 +1,17 @@
-import React from "react";
-import { BadgeCheckIcon, ChipIcon } from "@heroicons/react/solid";
-import { skills } from "../data";
-
-function Skills() {
+export default function Skills({ groups }) {
   return (
-    <section id="skills" className="text-black dark:text-white dark:bg-dark">
-      <div className="container px-5 py-10 mx-auto">
-        <div className="text-center mb-20">
-          <ChipIcon className="w-10 inline-block mb-4" />
-          <h1 className="sm:text-4xl text-3xl font-medium title-font text-white mb-4">
-            Skills &amp; Technologies
-          </h1>
-          <p className="text-base leading-relaxed xl:w-2/4 lg:w-3/4 mx-auto"></p>
-        </div>
-        <div className="flex flex-wrap lg:w-4/5 sm:mx-auto sm:mb-2 -mx-2">
-          {skills.map((skill) => (
-            <div key={skill} className="p-2 sm:w-1/2 w-full">
-              <div className="bg-gray-800 rounded flex p-4 h-full items-center">
-                <BadgeCheckIcon className="text-green-400 w-6 h-6 flex-shrink-0 mr-4" />
-                <span className="title-font font-medium text-white">
-                  {skill}
-                </span>
-              </div>
+    <section id="skills" className="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40">
+      <div className="mx-auto max-w-6xl px-5 py-16">
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Skills</h2>
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {groups.map((g) => (
+            <div key={g.name}>
+              <h3 className="font-mono text-sm uppercase tracking-wider text-accent dark:text-accent-dark">{g.name}</h3>
+              <ul className="mt-3 space-y-1.5">
+                {g.items.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
@@ -29,5 +19,3 @@ function Skills() {
     </section>
   );
 }
-
-export default Skills;
